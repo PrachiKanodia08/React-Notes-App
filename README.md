@@ -52,3 +52,5 @@ Create Notes Page -
 
 Edit/Update Notes Page - prefilled data appears
 ![alt text](image-8.png)
+
+Delete Notes - In Progress
