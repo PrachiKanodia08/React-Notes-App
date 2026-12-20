@@ -2,18 +2,49 @@ import { useAuth } from "../AuthContext"
 import { useState, useEffect, use } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 
-const DeleteNotes = ({deleteDetail, onClose}) => {
+const DeleteNotes = ({deleteDetail, onClose, onDeleteSuccess}) => {
 
-    const {token} = useAuth()
-    // const {id} = useParams()
-    // const navigate = useNavigate()
+  const {token} = useAuth()
+  // const {id} = useParams()
+  // const navigate = useNavigate()
 
-    const [isDeleting, setIsDeleting] = useState(false)
-    const [deleteError, setDeleteError] = useState("")
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState("")
 
-    //const handleChange = (e) => {}
+  const handleDeleteNote = async (e) => {
+    if(!deleteDetail || isDeleting) return
 
-    const handleDeleteNote = (e) => {}
+    setIsDeleting(true)
+    setDeleteError("")
+
+    try {
+
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/notes/${deleteDetail._id}`,
+        {
+          method: "DELETE",
+          headers:{
+            Authorization: `Bearer ${token}`
+          }
+        }
+      )
+
+      const data = await response.json()
+
+      if(!response.ok){
+        throw new Error(data.message || 'Unable to delete note')
+      }
+
+      onClose()
+      onDeleteSuccess()
+      
+    } catch (error) {
+      setDeleteError(error.message || "Unable to delete note")
+    } finally{
+      setIsDeleting(false)
+    }
+  
+  }
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
@@ -27,7 +58,10 @@ const DeleteNotes = ({deleteDetail, onClose}) => {
             ×
           </button>
           <h2  className="text-xl font-semibold text-gray-800">Delete note?</h2>
-          <p className="mt-3 text-sm leading-6 text-gray-600">This action cannot be undone. Are you sure you want to delete?<br />Title: <span className="font-semibold text-gray-800">{deleteDetail.title}</span></p>
+          <p className="mt-3 text-sm leading-6 text-gray-600">This action cannot be undone. Are you sure you want to delete?
+            <br />
+            Title: <span className="font-semibold text-gray-800">{deleteDetail.title}</span>
+          </p>
 
           {deleteError && (
             <p role="alert" className="mt-3 text-sm text-red-600">

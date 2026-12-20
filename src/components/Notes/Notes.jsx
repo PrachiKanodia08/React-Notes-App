@@ -28,7 +28,7 @@ const Notes = () => {
 
     const timer = setTimeout(()=>{
       setToastMessage("")
-    }, 5000)
+    }, 3000)
 
     return () => clearTimeout(timer)
 
@@ -45,44 +45,43 @@ const Notes = () => {
 
   }
 
+  const fetchNotes = async () => {
+
+    //const token = localStorage.getItem("token");
+    //const {token} = useAuth()
+    setLoading(true)
+    setError("")
+
+    try {
+
+      const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/notes`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            }
+          }
+      );
+
+      const data = await response.json()
+
+      if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch data")
+      }
+
+      setNotes(data.notes || [])
+
+    } catch (error) {
+        console.error(error);
+        setError(error.message || "Unable to load your notes");
+
+    } finally {
+        setLoading(false)
+    }
+  }
 
   useEffect(() => {
-
-    const fetchNotes = async () => {
-
-      //const token = localStorage.getItem("token");
-      //const {token} = useAuth()
-      setLoading(true)
-      setError("")
-
-      try {
-
-        const response = await fetch(
-            `${import.meta.env.VITE_API_URL}/api/notes`,
-            {
-              method: "GET",
-              headers: {
-                Authorization: `Bearer ${token}`,
-              }
-            }
-        );
-
-        const data = await response.json()
-
-        if (!response.ok) {
-            throw new Error(data.message || "Failed to fetch data")
-        }
-
-        setNotes(data.notes || [])
-
-      } catch (error) {
-          console.error(error);
-          setError(error.message || "Unable to load your notes");
-
-      } finally {
-          setLoading(false)
-      }
-    };
 
     if (token) {
       fetchNotes();
@@ -92,7 +91,7 @@ const Notes = () => {
       setLoading(false);
     }
 
-  }, [token]);
+  }, [token])
 
   console.log("notes: ",notes)
 
@@ -195,17 +194,6 @@ const Notes = () => {
                             bg-white p-5 pt-14 shadow-md transition
                             hover:-translate-y-1 hover:shadow-md"
                 >
-                  
-                  {/* Edit button in the top-right corner */}
-                  {/* <button
-                    type="button"
-                    onClick={() => navigate(`/notes/edit-notes/${note._id}`)}
-                    className="absolute right-4 top-2 mt-2 rounded-lg border border-purple-200
-                              px-3 py-2 text-sm font-medium text-purple-700
-                              transition hover:bg-purple-50"
-                  >
-                    ✎ Edit
-                  </button> */}
 
                   <div className="absolute right-4 top-4 flex gap-2">
                     <button
@@ -257,6 +245,10 @@ const Notes = () => {
             <DeleteNotes 
               deleteDetail = {NoteToDelete} 
               onClose = {() => setNoteToDelete(null) }
+              onDeleteSuccess = {() => {
+                setToastMessage("Note deleted successfully!")
+                fetchNotes()
+              } }
               />
         )}
         <>{console.log("NoteToDelete",NoteToDelete)}</>
