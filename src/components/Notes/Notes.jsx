@@ -27,8 +27,9 @@ const Notes = () => {
     if(!toastMessage) return
 
     const timer = setTimeout(()=>{
-      setToastMessage("")
-    }, 3000)
+      //setToastMessage("")
+      closeToast()
+    }, 2000)
 
     return () => clearTimeout(timer)
 
