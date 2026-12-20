@@ -30,7 +30,7 @@ const NoteNavbar = () => {
           {/* RIGHT: Menu Items */}
           <div className="flex gap-3 items-center text-white">
             <NavLink className="px-3 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition" to="/notes/dashboard">Notes</NavLink>
-            <NavLink className="px-3 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition" to="/notes/add-notes">Add Notes</NavLink>
+            {/* <NavLink className="px-3 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition" to="/notes/add-notes">Add Notes</NavLink> */}
             {/* <NavLink className="px-3" to="#" onClick={handleLogout} >Logout</NavLink> */}
             <button
               onClick={handleLogout}

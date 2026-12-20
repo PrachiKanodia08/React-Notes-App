@@ -140,6 +140,34 @@ const Notes = () => {
           <p className="mt-2 text-gray-600">
             Welcome, {user?.fullName || "User"}! Here are your notes.
           </p>
+
+          {/* <div className="mt-4 flex gap-3">
+            <button
+              type="button"
+              onClick={fetchNotes}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-lg
+                        border border-purple-200 px-4 py-2
+                        text-sm font-medium text-green-700
+                        transition hover:bg-purple-50
+                        disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span className={loading ? "animate-spin" : ""}>
+                ↻
+              </span>
+              {loading ? "Refreshing..." : "Refresh"}
+            </button>
+
+            <Link
+                to="/notes/add-notes"
+                className="rounded-lg bg-fuchsia-700 px-4 py-2
+                          text-sm font-medium text-white
+                          transition hover:bg-purple-600"
+              >
+                + Add Note
+              </Link>
+
+          </div> */}
           
         </div>
         <div className="mx-auto max-w-3xl">
@@ -187,7 +215,37 @@ const Notes = () => {
 
 
         {!loading && !error && notes.length > 0 && (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <>
+
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={fetchNotes}
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-lg
+                        border border-purple-200 px-4 py-2
+                        text-sm font-medium text-green-700
+                        transition hover:bg-purple-50
+                        disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span className={loading ? "animate-spin" : ""}>
+                ↻
+              </span>
+              {loading ? "Refreshing..." : "Refresh"}
+            </button>
+
+            <Link
+                to="/notes/add-notes"
+                className="rounded-lg bg-fuchsia-700 px-4 py-2
+                          text-sm font-medium text-white
+                          transition hover:bg-purple-600"
+              >
+                + Add Note
+              </Link>
+
+          </div>
+          
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {notes.map((note) => (              
                 <article
                   key={note._id}
@@ -239,6 +297,9 @@ const Notes = () => {
                 </article>
               ))}
             </div>
+
+          </>
+
         )}
 
 
