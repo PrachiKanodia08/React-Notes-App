@@ -53,7 +53,6 @@ Note created successfully:
 ![alt text](image-13.png)
 
 UPDATE/EDIT NOTES - 
-
 Prefilled data appears:
 ![alt text](image-14.png)
 Note updated successfully:
