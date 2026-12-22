@@ -53,11 +53,14 @@ Note created successfully:
 ![alt text](image-13.png)
 
 UPDATE/EDIT NOTES - 
+
 Prefilled data appears:
-![alt text](image-8.png)
+![alt text](image-14.png)
+Note updated successfully:
+![alt text](image-15.png)
 
 DELETE NOTES -
 Delete popup:
 ![alt text](image-10.png)
-Deleted successfully:
+Note deleted successfully:
 ![alt text](image-11.png)
