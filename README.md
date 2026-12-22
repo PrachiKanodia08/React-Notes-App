@@ -35,22 +35,29 @@ This repository documents my learning journey and progress as I build the applic
 
 Sneak peek into: 
 
-Landing Page -
+LANDING PAGE -
 ![alt text](image-1.png)
 
-Login Popup - 
+LOGIN POPUP - 
 ![alt text](image-2.png)
 
-Create Account Popup - 
+CREATE ACCOUNT - 
 ![alt text](image-3.png)
 
-Dashboard Displays/Reads Notes - 
-![alt text](image-7.png)
+DASHBOARD/READ NOTES - 
+![alt text](image-9.png)
 
-Create Notes Page - 
-![alt text](image-6.png)
+CREATE NOTES -
+![alt text](image-12.png)
+Note created successfully:
+![alt text](image-13.png)
 
-Edit/Update Notes Page - prefilled data appears
+UPDATE/EDIT NOTES - 
+Prefilled data appears:
 ![alt text](image-8.png)
 
-Delete Notes - In Progress
+DELETE NOTES -
+Delete popup:
+![alt text](image-10.png)
+Deleted successfully:
+![alt text](image-11.png)
