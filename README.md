@@ -1,6 +1,6 @@
 # React-Notes-App
 
-**Looking for enhancements whereever possible**
+**Looking for enhancements where possible**
 
 
 ## Notes Application
@@ -28,7 +28,7 @@ The application is being developed incrementally, starting with the user interfa
 
 ## Current Focus
 
-I am currently looking to work on implementing enhancements.
+I am currently looking to work on implementing enhancements. Will update soon.
 
 This repository documents my learning journey and progress as I build the application step by step.
 
