@@ -17,7 +17,7 @@ The application is being developed incrementally, starting with the user interfa
 * Dashboard/Home page after successful login
 * Authentication flow, protected routes, user specific access
 * Logout functionality
-* User-specific notes management (CRUD operations) – in progress
+* User-specific notes management (CRUD operations)
 
 ## Development Approach
 
