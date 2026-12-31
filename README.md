@@ -1,6 +1,6 @@
 # React-Notes-App
 
-**Work in Progress**
+**Looking for enhancements whereever possible**
 
 
 ## Notes Application
@@ -28,7 +28,7 @@ The application is being developed incrementally, starting with the user interfa
 
 ## Current Focus
 
-I am currently working on implementing user-specific notes with **Create, Read, Update, and Delete (CRUD)** operations.
+I am currently looking to work on implementing enhancements.
 
 This repository documents my learning journey and progress as I build the application step by step.
 
